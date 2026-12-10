@@ -1,0 +1,8 @@
+# ninja log v7
+2	384	1796943051491321278	src/CMakeFiles/uincampus_core.dir/regles.cpp.o	8da8dfd2255afbd8
+3	1116	1796943051493052123	src/CMakeFiles/uincampus_core.dir/calculs.cpp.o	21c7b229645fcc22
+3	2111	1796943051492624295	src/CMakeFiles/uincampus_core.dir/saisie.cpp.o	f53d4335084263a7
+2	7174	1796943051490321269	src/CMakeFiles/uincampus_core.dir/version.cpp.o	f350b5b58f7fe7dc
+7174	7241	1796943058662388019	src/libuincampus_core.a	caa2f28c042d645c
+4	7386	1796943051493563596	app/CMakeFiles/uin-campus.dir/main.cpp.o	aaf64ff0d6148a71
+7386	7512	1796943058874389992	app/uin-campus	b695b92a2ff7d3b9

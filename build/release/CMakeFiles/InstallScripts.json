@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/rimka/Bureau/uin-campus/build/release/cmake_install.cmake",
+		"/home/rimka/Bureau/uin-campus/build/release/src/cmake_install.cmake",
+		"/home/rimka/Bureau/uin-campus/build/release/app/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

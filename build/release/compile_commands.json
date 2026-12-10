@@ -1,0 +1,32 @@
+[
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/release",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/release/src/generated -O3 -DNDEBUG -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o src/CMakeFiles/uincampus_core.dir/version.cpp.o -c /home/rimka/Bureau/uin-campus/src/version.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/version.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/release/src/CMakeFiles/uincampus_core.dir/version.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/release",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/release/src/generated -O3 -DNDEBUG -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o src/CMakeFiles/uincampus_core.dir/regles.cpp.o -c /home/rimka/Bureau/uin-campus/src/regles.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/regles.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/release/src/CMakeFiles/uincampus_core.dir/regles.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/release",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/release/src/generated -O3 -DNDEBUG -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o src/CMakeFiles/uincampus_core.dir/saisie.cpp.o -c /home/rimka/Bureau/uin-campus/src/saisie.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/saisie.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/release/src/CMakeFiles/uincampus_core.dir/saisie.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/release",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/release/src/generated -O3 -DNDEBUG -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o src/CMakeFiles/uincampus_core.dir/calculs.cpp.o -c /home/rimka/Bureau/uin-campus/src/calculs.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/calculs.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/release/src/CMakeFiles/uincampus_core.dir/calculs.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/release",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -O3 -DNDEBUG -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o app/CMakeFiles/uin-campus.dir/main.cpp.o -c /home/rimka/Bureau/uin-campus/app/main.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/app/main.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/release/app/CMakeFiles/uin-campus.dir/main.cpp.o"
+}
+]

@@ -13,8 +13,8 @@ namespace {
 enum class Suite { Continuer, Terminer, Erreur };
 void afficherAide() {
   std::println("Usage : uin-campus [--version] [--aide]");
-std::println(" --version affiche la version");
-std::println(" --aide affiche cette aide");
+  std::println(" --version affiche la version");
+  std::println(" --aide affiche cette aide");
 }
 [[nodiscard]] Suite traiterOptions(std::span<char *> arguments) {
   if (arguments.size() <= 1) {
