@@ -6,3 +6,15 @@
 5617	5723	1796942955683429600	src/libuincampus_core.a	caa2f28c042d645c
 5	6449	1796942950072062444	app/CMakeFiles/uin-campus.dir/main.cpp.o	b08b414e3f56b5f5
 6449	6645	1796942956515437344	app/uin-campus	fe5d2b457a31a94
+2	55	1796944687582991935	build.ninja	739c3119d4852b1c
+2	55	1796944687582991935	/home/rimka/Bureau/uin-campus/build/debug/cmake_install.cmake	739c3119d4852b1c
+2	55	1796944687582991935	/home/rimka/Bureau/uin-campus/build/debug/src/cmake_install.cmake	739c3119d4852b1c
+2	55	1796944687582991935	/home/rimka/Bureau/uin-campus/build/debug/app/cmake_install.cmake	739c3119d4852b1c
+3	2873	1796944687596992076	src/CMakeFiles/uincampus_core.dir/saisie.cpp.o	832204b280744548
+2	6324	1796944687595992066	src/CMakeFiles/uincampus_core.dir/version.cpp.o	ff54e285764a08c5
+4	7044	1796944687599115533	src/CMakeFiles/uincampus_core.dir/ue.cpp.o	f297611efb177aea
+3	7328	1796944687598698691	src/CMakeFiles/uincampus_core.dir/note.cpp.o	237beef1455ed9fe
+4	8127	1796944687599938684	app/CMakeFiles/uin-campus.dir/main.cpp.o	b08b414e3f56b5f5
+3	6004	1796945038888686464	src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o	850315e476391198
+6004	6190	1796945044889745496	src/libuincampus_core.a	93e9b8361d2ad17b
+6190	6387	1796945045075747326	app/uin-campus	fe5d2b457a31a94
