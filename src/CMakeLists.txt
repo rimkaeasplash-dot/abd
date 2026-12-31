@@ -7,10 +7,13 @@ add_library(uincampus_core
   regles.cpp
   saisie.cpp
   calculs.cpp
+  personne.cpp
   note.cpp
   ue.cpp
   matricule.cpp
   etudiant.cpp
+  enseignant.cpp
+  administratif.cpp
   promotion.cpp
 )
 add_library(uin::core ALIAS uincampus_core)

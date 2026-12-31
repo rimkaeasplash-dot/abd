@@ -5,12 +5,11 @@
 #include <stdexcept>
 #include <utility>
 namespace uin {
-Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)} {
-  if (identite_.nom.empty() || identite_.prenom.empty()) {
-    throw std::invalid_argument(
-        std::format("Étudiant {} : le nom et le prénom sont obligatoires",
-                    identite_.matricule));
-  }
+Etudiant::Etudiant(Identite identite)
+    : Personne{EtatCivil{.nom = std::move(identite.nom),
+                         .prenom = std::move(identite.prenom)}},
+      matricule_{std::move(identite.matricule)} {
+  // la validation du nom et du prénom est faite par Personne
 }
 
 Etudiant::Etudiant(Identite identite,
@@ -21,9 +20,7 @@ Etudiant::Etudiant(Identite identite,
   }
 }
 
-std::string Etudiant::nomComplet() const {
-  return std::format("{} {}", identite_.prenom, identite_.nom);
-}
+// Etudiant::nomComplet() est supprimée : la version de Personne suffit.
 
 void Etudiant::enregistrerResultat(UE ue, Note note) {
   for (ResultatUE &resultat : resultats_) {

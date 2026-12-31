@@ -25,6 +25,12 @@
 },
 {
   "directory": "/home/rimka/Bureau/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/personne.cpp.o -c /home/rimka/Bureau/uin-campus/src/personne.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/personne.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/personne.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/note.cpp.o -c /home/rimka/Bureau/uin-campus/src/note.cpp",
   "file": "/home/rimka/Bureau/uin-campus/src/note.cpp",
   "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/note.cpp.o"
@@ -46,6 +52,18 @@
   "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o -c /home/rimka/Bureau/uin-campus/src/etudiant.cpp",
   "file": "/home/rimka/Bureau/uin-campus/src/etudiant.cpp",
   "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/enseignant.cpp.o -c /home/rimka/Bureau/uin-campus/src/enseignant.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/enseignant.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/enseignant.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/administratif.cpp.o -c /home/rimka/Bureau/uin-campus/src/administratif.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/administratif.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/administratif.cpp.o"
 },
 {
   "directory": "/home/rimka/Bureau/uin-campus/build/debug",
