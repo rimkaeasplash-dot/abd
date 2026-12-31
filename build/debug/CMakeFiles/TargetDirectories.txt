@@ -4,6 +4,12 @@
 /home/rimka/Bureau/uin-campus/build/debug/CMakeFiles/install.dir
 /home/rimka/Bureau/uin-campus/build/debug/CMakeFiles/install/local.dir
 /home/rimka/Bureau/uin-campus/build/debug/CMakeFiles/install/strip.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/edit_cache.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/rebuild_cache.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/list_install_components.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/install.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/install/local.dir
+/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/CMakeFiles/install/strip.dir
 /home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir
 /home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/edit_cache.dir
 /home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,51 @@
+{
+  "agent": {
+    "fonction": "zdz",
+    "nom": "rzsd",
+    "prenom": "zr",
+    "service": "Scolarité"
+  },
+  "exporteLe": "2026-12-31T13:16:17Z",
+  "format": "uin-campus",
+  "generateurMatricules": {
+    "annee": 2021,
+    "dernierNumero": 1
+  },
+  "promotion": {
+    "etudiants": [
+      {
+        "matricule": "UIN-2021-001",
+        "nom": "JZH",
+        "prenom": "KJ",
+        "resultats": [
+          {
+            "note": 13.0,
+            "ue": "POO"
+          }
+        ]
+      }
+    ],
+    "nom": "G8"
+  },
+  "responsable": {
+    "grade": 3,
+    "nom": "zds",
+    "prenom": "fdds",
+    "specialite": "ez"
+  },
+  "semestre": {
+    "libelle": "s3",
+    "ues": [
+      {
+        "code": "POO",
+        "coefficient": 1.0,
+        "credits": 1,
+        "evaluation": {
+          "type": "examen-seul"
+        },
+        "intitule": "POO"
+      }
+    ]
+  },
+  "version": 1
+}

@@ -2,6 +2,7 @@
 	"InstallScripts" : 
 	[
 		"/home/rimka/Bureau/uin-campus/build/debug/cmake_install.cmake",
+		"/home/rimka/Bureau/uin-campus/build/debug/_deps/json-build/cmake_install.cmake",
 		"/home/rimka/Bureau/uin-campus/build/debug/src/cmake_install.cmake",
 		"/home/rimka/Bureau/uin-campus/build/debug/app/cmake_install.cmake"
 	],

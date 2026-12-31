@@ -17,7 +17,10 @@ add_library(uincampus_core
   evaluation.cpp
   semestre.cpp
   promotion.cpp
+  persistence.cpp
 )
+target_link_libraries(uincampus_core
+  PRIVATE uincampus_options nlohmann_json::nlohmann_json)
 add_library(uin::core ALIAS uincampus_core)
 target_include_directories(uincampus_core
 PUBLIC ${PROJECT_SOURCE_DIR}/include
