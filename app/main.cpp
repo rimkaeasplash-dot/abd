@@ -93,10 +93,10 @@ void afficherAnnuaire(std::span<const uin::Personne *const> personnes) {
   const int credits = uin::lireEntier(" Crédits (1 à 30) : ", 1, 30);
   const int coefficient =
       uin::lireEntier(" Coefficient (1 à 10, 0 = égal aux crédits) : ", 0, 10);
-  auto evaluation = saisirModeEvaluation(); // std::unique_ptr<ModeEvaluation>
+  auto evaluation = saisirModeEvaluation();
   return uin::UE{std::move(code), std::move(intitule), credits,
                  static_cast<double>(coefficient == 0 ? credits : coefficient),
-                 std::move(evaluation)}; // unique_ptr -> shared_ptr<const ...>
+                 std::move(evaluation)};
 }
 
 [[nodiscard]] uin::Note saisirNoteFinale(const uin::UE &ue) {
@@ -107,7 +107,7 @@ void afficherAnnuaire(std::span<const uin::Personne *const> personnes) {
     epreuves.emplace_back(uin::lireNote(
         std::format(" {} — {} : ", ue.code(), evaluation.libelleEpreuve(k))));
   }
-  return ue.noteFinale(epreuves); // loi de Déméter
+  return ue.noteFinale(epreuves);
 }
 
 [[nodiscard]] uin::Matricule
@@ -203,7 +203,7 @@ int main(int argc, char *argv[]) {
     for (int i{1}; i <= nbUE; ++i) {
       try {
         semestre.ajouterUE(saisirUE(i));
-      } catch (const std::invalid_argument &e) {
+      } catch (const uin::ConflitDonnees &e) {
         std::println(stderr, " {} — UE ignorée", e.what());
       }
     }
@@ -230,7 +230,7 @@ int main(int argc, char *argv[]) {
       }
       try {
         promotion.inscrire(std::move(etudiant));
-      } catch (const std::invalid_argument &e) {
+      } catch (const uin::ConflitDonnees &e) {
         std::println(stderr, " {} — étudiant ignoré", e.what());
       }
     }
@@ -247,14 +247,20 @@ int main(int argc, char *argv[]) {
     }
     afficherAnnuaire(annuaire);
 
-    // 4. Observer le partage (section 14.20.7)
+    // 4. Observer le partage
     std::println("\nPartage des UE :");
     for (const auto &ue : semestre.ues()) {
       std::println(" UE {} partagée par {} propriétaire(s)", ue->code(),
                    ue.use_count());
     }
-  } catch (const std::exception &e) {
+  } catch (const uin::SaisieInterrompue &e) {
+    std::println(stderr, "\n{}", e.what());
+    return 2; // code spécifique : saisie incomplète
+  } catch (const uin::ErreurUIN &e) {
     std::println(stderr, "Erreur : {}", e.what());
+    return EXIT_FAILURE;
+  } catch (const std::exception &e) {
+    std::println(stderr, "Erreur inattendue : {}", e.what());
     return EXIT_FAILURE;
   }
   return EXIT_SUCCESS;
