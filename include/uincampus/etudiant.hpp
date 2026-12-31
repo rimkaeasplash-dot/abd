@@ -5,6 +5,7 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
 #include <initializer_list>
+#include <memory>
 #include <string>
 #include <vector>
 namespace uin {
@@ -15,9 +16,10 @@ struct Identite {
   std::string nom;
   std::string prenom;
 };
-/// Note obtenue par un étudiant dans une UE.
+/// Note obtenue par un étudiant dans une UE. L'UE est partagée (semestre,
+/// autres étudiants).
 struct ResultatUE {
-  UE ue;
+  std::shared_ptr<const UE> ue;
   Note note;
 };
 /// Étudiant inscrit à l'UIN.
@@ -38,7 +40,9 @@ public:
 
   /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà
   /// présente).
-  void enregistrerResultat(UE ue, Note note);
+  /// L'étudiant partage l'UE (paramètre puits).
+  /// @throws std::invalid_argument si ue est nul
+  void enregistrerResultat(std::shared_ptr<const UE> ue, Note note);
 
   [[nodiscard]] const std::vector<ResultatUE> &resultats() const {
     return resultats_;

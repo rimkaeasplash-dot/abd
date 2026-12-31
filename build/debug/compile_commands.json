@@ -73,6 +73,12 @@
 },
 {
   "directory": "/home/rimka/Bureau/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/semestre.cpp.o -c /home/rimka/Bureau/uin-campus/src/semestre.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/semestre.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/semestre.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/promotion.cpp.o -c /home/rimka/Bureau/uin-campus/src/promotion.cpp",
   "file": "/home/rimka/Bureau/uin-campus/src/promotion.cpp",
   "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/promotion.cpp.o"

@@ -63,14 +63,9 @@ void afficherAnnuaire(std::span<const uin::Personne *const> personnes) {
   std::println("Annuaire ({} personnes)", personnes.size());
   std::println("{:=<64}", "");
   for (const uin::Personne *p : personnes) {
-    std::println("{:<26}{}", p->statut(), p->nomComplet()); // liaison dynamique
+    std::println("{:<26}{}", p->statut(), p->nomComplet());
   }
 }
-
-struct UEPlanifiee {
-  uin::UE ue;
-  std::unique_ptr<uin::ModeEvaluation> evaluation;
-};
 
 [[nodiscard]] std::unique_ptr<uin::ModeEvaluation> saisirModeEvaluation() {
   std::println(
@@ -91,46 +86,6 @@ struct UEPlanifiee {
   }
 }
 
-[[nodiscard]] uin::Note saisirNoteFinale(const UEPlanifiee &planifiee) {
-  const auto &[ue, evaluation] = planifiee;
-  std::vector<uin::Note> epreuves;
-  epreuves.reserve(evaluation->nombreEpreuves());
-  for (std::size_t k{0}; k < evaluation->nombreEpreuves(); ++k) {
-    epreuves.emplace_back(uin::lireNote(
-        std::format(" {} — {} : ", ue.code(), evaluation->libelleEpreuve(k))));
-  }
-  return evaluation->noteFinale(epreuves);
-}
-
-void afficherReleve(const uin::Etudiant &etudiant,
-                    const uin::Enseignant &responsable,
-                    const uin::Administratif &agent) {
-  std::println("\n{:=<72}", "");
-  std::println("Relevé de notes — {} ({})", etudiant.nomComplet(),
-               etudiant.matricule());
-  std::println("{:=<72}", "");
-  std::println("{:<8} {:<30} {:>5} {:>8} {:>6} {}", "Code", "Intitulé", "Coef",
-               "Crédits", "Note", "Statut");
-  std::println("{:-<72}", "");
-  for (const auto &[ue, note] : etudiant.resultats()) {
-    std::println("{:<8} {:<30} {:>5} {:>8} {:>6.2f} {}", ue.code(),
-                 ue.intitule(), ue.coefficient(), ue.credits(), note,
-                 note.estValidante() ? "Validée" : "Non validée");
-  }
-  std::println("{:-<72}", "");
-  if (etudiant.aDesResultats()) {
-    const auto &meilleur = etudiant.meilleurResultat();
-    std::println("Moyenne : {:.2f}  Crédits : {} / {}  Mention : {}",
-                 uin::arrondir(etudiant.moyenne()), etudiant.creditsObtenus(),
-                 etudiant.creditsInscrits(), etudiant.mention());
-    std::println("Meilleur résultat : {} ({:.2f})", meilleur.ue.code(),
-                 meilleur.note);
-  }
-  std::println("{:-<72}", "");
-  afficherSignataire("Visa du responsable :", responsable);
-  afficherSignataire("Établi par :", agent);
-}
-
 [[nodiscard]] uin::UE saisirUE(int numero) {
   std::println("\nUE {}", numero);
   std::string code = uin::lireTexteNonVide(" Code : ");
@@ -138,12 +93,21 @@ void afficherReleve(const uin::Etudiant &etudiant,
   const int credits = uin::lireEntier(" Crédits (1 à 30) : ", 1, 30);
   const int coefficient =
       uin::lireEntier(" Coefficient (1 à 10, 0 = égal aux crédits) : ", 0, 10);
-
-  if (coefficient == 0) {
-    return uin::UE{std::move(code), std::move(intitule), credits};
-  }
+  auto evaluation = saisirModeEvaluation(); // std::unique_ptr<ModeEvaluation>
   return uin::UE{std::move(code), std::move(intitule), credits,
-                 static_cast<double>(coefficient)};
+                 static_cast<double>(coefficient == 0 ? credits : coefficient),
+                 std::move(evaluation)}; // unique_ptr -> shared_ptr<const ...>
+}
+
+[[nodiscard]] uin::Note saisirNoteFinale(const uin::UE &ue) {
+  const uin::ModeEvaluation &evaluation = ue.evaluation();
+  std::vector<uin::Note> epreuves;
+  epreuves.reserve(evaluation.nombreEpreuves());
+  for (std::size_t k{0}; k < evaluation.nombreEpreuves(); ++k) {
+    epreuves.emplace_back(uin::lireNote(
+        std::format(" {} — {} : ", ue.code(), evaluation.libelleEpreuve(k))));
+  }
+  return ue.noteFinale(epreuves); // loi de Déméter
 }
 
 [[nodiscard]] uin::Matricule
@@ -162,6 +126,35 @@ saisirMatricule(uin::Matricule::Generateur &generateur) {
     std::println(" Format attendu : {}-AAAA-NNN (ex. {}-2026-001)",
                  uin::Matricule::prefixe, uin::Matricule::prefixe);
   }
+}
+
+void afficherReleve(const uin::Etudiant &etudiant,
+                    const uin::Enseignant &responsable,
+                    const uin::Administratif &agent) {
+  std::println("\n{:=<72}", "");
+  std::println("Relevé de notes — {} ({})", etudiant.nomComplet(),
+               etudiant.matricule());
+  std::println("{:=<72}", "");
+  std::println("{:<8} {:<30} {:>5} {:>8} {:>6} {}", "Code", "Intitulé", "Coef",
+               "Crédits", "Note", "Statut");
+  std::println("{:-<72}", "");
+  for (const auto &[ue, note] : etudiant.resultats()) {
+    std::println("{:<8} {:<30} {:>5} {:>8} {:>6.2f} {}", ue->code(),
+                 ue->intitule(), ue->coefficient(), ue->credits(), note,
+                 note.estValidante() ? "Validée" : "Non validée");
+  }
+  std::println("{:-<72}", "");
+  if (etudiant.aDesResultats()) {
+    const auto &meilleur = etudiant.meilleurResultat();
+    std::println("Moyenne : {:.2f}  Crédits : {} / {}  Mention : {}",
+                 uin::arrondir(etudiant.moyenne()), etudiant.creditsObtenus(),
+                 etudiant.creditsInscrits(), etudiant.mention());
+    std::println("Meilleur résultat : {} ({:.2f})", meilleur.ue->code(),
+                 meilleur.note);
+  }
+  std::println("{:-<72}", "");
+  afficherSignataire("Visa du responsable :", responsable);
+  afficherSignataire("Établi par :", agent);
 }
 
 void afficherClassement(const uin::Promotion &promotion,
@@ -203,21 +196,25 @@ int main(int argc, char *argv[]) {
     const uin::Administratif agent{saisirEtatCivil(), "Scolarité",
                                    uin::lireTexteNonVide(" Fonction : ")};
 
-    // 1. Programme du semestre : UE et modes d'évaluation
-    const int nbUE =
-        uin::lireEntier("Nombre d'UE du semestre (1 à 30) : ", 1, 30);
-    std::vector<UEPlanifiee> programme;
-    programme.reserve(static_cast<std::size_t>(nbUE));
+    // 1. Programme du semestre
+    uin::Semestre semestre{
+        uin::lireTexteNonVide("Semestre (ex. B2 Informatique — S3) : ")};
+    const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
     for (int i{1}; i <= nbUE; ++i) {
-      programme.push_back(UEPlanifiee{saisirUE(i), saisirModeEvaluation()});
+      try {
+        semestre.ajouterUE(saisirUE(i));
+      } catch (const std::invalid_argument &e) {
+        std::println(stderr, " {} — UE ignorée", e.what());
+      }
     }
-    std::println("\nProgramme du semestre :");
-    for (const auto &[ue, evaluation] : programme) {
-      std::println(" {:<8} {:<30} {}", ue.code(), ue.intitule(),
-                   evaluation->description());
+    std::println("\nProgramme — {} ({} crédits)", semestre.libelle(),
+                 semestre.totalCredits());
+    for (const auto &ue : semestre.ues()) {
+      std::println(" {:<8} {:<30} {:>2} cr. {}", ue->code(), ue->intitule(),
+                   ue->credits(), ue->evaluation().description());
     }
 
-    // 2. Étudiants : saisie des notes d'épreuves
+    // 2. Étudiants
     const int nbEtudiants =
         uin::lireEntier("\nNombre d'étudiants (1 à 100) : ", 1, 100);
     const int annee =
@@ -228,8 +225,8 @@ int main(int argc, char *argv[]) {
       uin::Etudiant etudiant{{.matricule = saisirMatricule(generateur),
                               .nom = uin::lireTexteNonVide(" Nom : "),
                               .prenom = uin::lireTexteNonVide(" Prénom : ")}};
-      for (const UEPlanifiee &planifiee : programme) {
-        etudiant.enregistrerResultat(planifiee.ue, saisirNoteFinale(planifiee));
+      for (const auto &ue : semestre.ues()) {
+        etudiant.enregistrerResultat(ue, saisirNoteFinale(*ue));
       }
       try {
         promotion.inscrire(std::move(etudiant));
@@ -238,7 +235,7 @@ int main(int argc, char *argv[]) {
       }
     }
 
-    // 3. Relevés, classement, puis annuaire
+    // 3. Relevés, classement, annuaire
     for (const uin::Etudiant &e : promotion.etudiants()) {
       afficherReleve(e, responsable, agent);
     }
@@ -249,6 +246,13 @@ int main(int argc, char *argv[]) {
       annuaire.push_back(&e);
     }
     afficherAnnuaire(annuaire);
+
+    // 4. Observer le partage (section 14.20.7)
+    std::println("\nPartage des UE :");
+    for (const auto &ue : semestre.ues()) {
+      std::println(" UE {} partagée par {} propriétaire(s)", ue->code(),
+                   ue.use_count());
+    }
   } catch (const std::exception &e) {
     std::println(stderr, "Erreur : {}", e.what());
     return EXIT_FAILURE;
