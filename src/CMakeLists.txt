@@ -3,13 +3,15 @@ configure_file(config.hpp.in
 ${CMAKE_CURRENT_BINARY_DIR}/generated/uincampus/config.hpp
 @ONLY)
 add_library(uincampus_core
-version.cpp
-regles.cpp
-saisie.cpp
-calculs.cpp
-note.cpp
-ue.cpp
-etudiant.cpp)
+  version.cpp
+  regles.cpp
+  saisie.cpp
+  calculs.cpp
+  note.cpp
+  ue.cpp
+  etudiant.cpp
+  promotion.cpp
+)
 add_library(uin::core ALIAS uincampus_core)
 target_include_directories(uincampus_core
 PUBLIC ${PROJECT_SOURCE_DIR}/include

@@ -182,6 +182,15 @@ build src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o: CXX_COMPILER__uincampus_
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
   TARGET_SUPPORT_DIR = src/CMakeFiles/uincampus_core.dir
 
+build src/CMakeFiles/uincampus_core.dir/promotion.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/rimka/Bureau/uin-campus/src/promotion.cpp || cmake_object_order_depends_target_uincampus_core
+  CONFIG = Debug
+  DEP_FILE = src/CMakeFiles/uincampus_core.dir/promotion.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated
+  OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
+  OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_SUPPORT_DIR = src/CMakeFiles/uincampus_core.dir
+
 
 # =============================================================================
 # Link build statements for STATIC_LIBRARY target uincampus_core
@@ -190,7 +199,7 @@ build src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o: CXX_COMPILER__uincampus_
 #############################################
 # Link the static library src/libuincampus_core.a
 
-build src/libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug src/CMakeFiles/uincampus_core.dir/version.cpp.o src/CMakeFiles/uincampus_core.dir/regles.cpp.o src/CMakeFiles/uincampus_core.dir/saisie.cpp.o src/CMakeFiles/uincampus_core.dir/calculs.cpp.o src/CMakeFiles/uincampus_core.dir/note.cpp.o src/CMakeFiles/uincampus_core.dir/ue.cpp.o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o
+build src/libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug src/CMakeFiles/uincampus_core.dir/version.cpp.o src/CMakeFiles/uincampus_core.dir/regles.cpp.o src/CMakeFiles/uincampus_core.dir/saisie.cpp.o src/CMakeFiles/uincampus_core.dir/calculs.cpp.o src/CMakeFiles/uincampus_core.dir/note.cpp.o src/CMakeFiles/uincampus_core.dir/ue.cpp.o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o src/CMakeFiles/uincampus_core.dir/promotion.cpp.o
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
