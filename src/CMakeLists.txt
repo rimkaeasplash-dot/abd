@@ -9,6 +9,7 @@ add_library(uincampus_core
   calculs.cpp
   note.cpp
   ue.cpp
+  matricule.cpp
   etudiant.cpp
   promotion.cpp
 )

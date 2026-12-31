@@ -37,6 +37,12 @@
 },
 {
   "directory": "/home/rimka/Bureau/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/matricule.cpp.o -c /home/rimka/Bureau/uin-campus/src/matricule.cpp",
+  "file": "/home/rimka/Bureau/uin-campus/src/matricule.cpp",
+  "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/matricule.cpp.o"
+},
+{
+  "directory": "/home/rimka/Bureau/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/rimka/Bureau/uin-campus/include -I/home/rimka/Bureau/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o -c /home/rimka/Bureau/uin-campus/src/etudiant.cpp",
   "file": "/home/rimka/Bureau/uin-campus/src/etudiant.cpp",
   "output": "/home/rimka/Bureau/uin-campus/build/debug/src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o"
