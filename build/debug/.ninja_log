@@ -16,3 +16,13 @@
 5	7799	1798715959777787245	src/CMakeFiles/uincampus_core.dir/promotion.cpp.o	c49befa95e6ee9a5
 7799	8052	1798715967570994715	src/libuincampus_core.a	23c9e9015d14b973
 8052	8412	1798715967823996601	app/uin-campus	fe5d2b457a31a94
+4	3026	1798716918166083526	src/CMakeFiles/uincampus_core.dir/regles.cpp.o	7abc46937c493e02
+5	3288	1798716918167083533	src/CMakeFiles/uincampus_core.dir/saisie.cpp.o	832204b280744548
+5	3833	1798716918168385034	src/CMakeFiles/uincampus_core.dir/calculs.cpp.o	21bd099709c30aea
+6	7377	1798716918169489827	src/CMakeFiles/uincampus_core.dir/matricule.cpp.o	f15fc37fe7ec10d2
+7	7998	1798716918169996094	src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o	850315e476391198
+6	8679	1798716918168977040	src/CMakeFiles/uincampus_core.dir/note.cpp.o	237beef1455ed9fe
+8	9418	1798716918170083556	src/CMakeFiles/uincampus_core.dir/promotion.cpp.o	c49befa95e6ee9a5
+9418	9668	1798716927580153729	src/libuincampus_core.a	23c9e9015d14b973
+11	10283	1798716918173083578	app/CMakeFiles/uin-campus.dir/main.cpp.o	b08b414e3f56b5f5
+10283	10649	1798716928445160179	app/uin-campus	fe5d2b457a31a94

@@ -1,5 +1,6 @@
 #include "uincampus/matricule.hpp"
 #include <format>
+#include <ostream>
 #include <stdexcept>
 #include <utility>
 namespace uin {
@@ -15,11 +16,10 @@ int versEntier(std::string_view chiffres) {
 constexpr bool estChiffre(char c) { return c >= '0' && c <= '9'; }
 } // namespace
 bool Matricule::estValide(std::string_view texte) {
-  // Forme attendue : PREFIXE + "-AAAA-NNN"
   if (texte.size() != prefixe.size() + 9 || !texte.starts_with(prefixe)) {
     return false;
   }
-  const std::string_view suite = texte.substr(prefixe.size()); // "-AAAA-NNN"
+  const std::string_view suite = texte.substr(prefixe.size());
   if (suite[0] != '-' || suite[5] != '-') {
     return false;
   }
@@ -28,7 +28,7 @@ bool Matricule::estValide(std::string_view texte) {
       return false;
     }
   }
-  return versEntier(suite.substr(6, 3)) >= 1; // le numéro 000 n'existe pas
+  return versEntier(suite.substr(6, 3)) >= 1;
 }
 Matricule::Matricule(std::string texte) : texte_{std::move(texte)} {
   if (!estValide(texte_)) {
@@ -42,6 +42,9 @@ int Matricule::annee() const {
 }
 int Matricule::numero() const {
   return versEntier(std::string_view{texte_}.substr(prefixe.size() + 6, 3));
+}
+std::ostream &operator<<(std::ostream &flux, const Matricule &m) {
+  return flux << m.texte_;
 }
 Matricule::Generateur::Generateur(int annee, int dernierNumero)
     : annee_{annee}, dernierNumero_{dernierNumero} {

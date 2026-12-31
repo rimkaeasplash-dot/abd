@@ -1,4 +1,5 @@
 #include "uincampus/etudiant.hpp"
+#include <algorithm>
 #include <cassert>
 #include <format>
 #include <stdexcept>
@@ -8,7 +9,7 @@ Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)} {
   if (identite_.nom.empty() || identite_.prenom.empty()) {
     throw std::invalid_argument(
         std::format("Étudiant {} : le nom et le prénom sont obligatoires",
-                    identite_.matricule.texte()));
+                    identite_.matricule));
   }
 }
 
@@ -32,6 +33,11 @@ void Etudiant::enregistrerResultat(UE ue, Note note) {
     }
   }
   resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
+}
+
+const ResultatUE &Etudiant::meilleurResultat() const {
+  assert(aDesResultats() && "Etudiant::meilleurResultat() : aucun résultat");
+  return *std::ranges::max_element(resultats_, {}, &ResultatUE::note);
 }
 
 double Etudiant::moyenne() const {
